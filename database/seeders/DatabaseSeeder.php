@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
         // 1. Akun Admin Sekolah
         User::create([
             'name' => 'Admin Sekolah',
-            'email' => 'admin@sdn2kadipiro.sch.id',
+            'email' => 'admin@gmail.com',
             'password' => Hash::make('password123'),
             'role' => 'admin',
         ]);
@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
         // 2. Akun Guru
         User::create([
             'name' => 'Budi Santoso, S.Pd.',
-            'email' => 'guru@sdn2kadipiro.sch.id',
+            'email' => 'guru@gmail.com',
             'password' => Hash::make('password123'),
             'role' => 'guru',
         ]);

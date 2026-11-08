@@ -19,12 +19,11 @@
         }
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style> body { font-family: 'Plus Jakarta Sans', sans-serif; } </style>
 </head>
 <body class="bg-cream min-h-screen flex">
 
-    <!-- Sidebar Admin (Background Putih & Aksen Blue) -->
+    <!-- Sidebar Admin -->
     <aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between p-5 min-h-screen shrink-0">
         <div>
             <!-- Logo Brand -->
@@ -47,22 +46,34 @@
                 </div>
             </div>
 
-            <!-- Menu Navigation Admin -->
+            <!-- Menu Navigation Admin Dinamis -->
             <div class="space-y-1">
                 <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider px-3 mb-2">Menu Utama Admin</p>
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-primary text-white font-semibold text-sm shadow-md shadow-primary/20 transition">
+                
+                <!-- Dashboard Admin -->
+                <a href="{{ route('admin.dashboard') }}" 
+                   class="flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition {{ request()->routeIs('admin.dashboard') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-gray-600 hover:bg-gray-50 hover:text-primary' }}">
                     <span>📊</span>
                     <span>Dashboard Admin</span>
                 </a>
-                <a href="{{ route('users.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-primary font-medium text-sm transition">
+
+                <!-- Kelola Akun Guru -->
+                <a href="{{ route('users.index') }}" 
+                   class="flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition {{ request()->routeIs('users.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-gray-600 hover:bg-gray-50 hover:text-primary' }}">
                     <span>👤</span>
                     <span>Kelola Akun Guru</span>
                 </a>
-                <a href="{{ route('students.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-primary font-medium text-sm transition">
+
+                <!-- Master Data Siswa -->
+                <a href="{{ route('students.index') }}" 
+                   class="flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition {{ request()->routeIs('students.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-gray-600 hover:bg-gray-50 hover:text-primary' }}">
                     <span>👨‍🎓</span>
                     <span>Master Data Siswa</span>
                 </a>
-                <a href="{{ route('classrooms.index') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-primary font-medium text-sm transition">
+
+                <!-- Master Data Kelas -->
+                <a href="{{ route('classrooms.index') }}" 
+                   class="flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition {{ request()->routeIs('classrooms.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-gray-600 hover:bg-gray-50 hover:text-primary' }}">
                     <span>🏫</span>
                     <span>Master Data Kelas</span>
                 </a>
@@ -91,7 +102,6 @@
 
     <!-- Main Content Area -->
     <main class="flex-1 p-8 overflow-y-auto">
-        <!-- Top Navigation Status Bar -->
         <div class="flex items-center justify-between mb-6">
             <div>
                 <h1 class="text-2xl font-bold text-gray-900">Dashboard Panel Administrator</h1>

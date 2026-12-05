@@ -7,43 +7,54 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // Menampilkan halaman form login
+    /**
+     * Menampilkan halaman form login.
+     */
     public function showLoginForm()
     {
         return view('auth.login');
     }
 
-    // Memproses submit login
+    /**
+     * Memproses submit login.
+     */
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'email'    => ['required', 'email'],
             'password' => ['required'],
+        ], [
+            'email.required'    => 'Email sekolah wajib diisi.',
+            'email.email'       => 'Format email tidak valid.',
+            'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
-        if (Auth::attempt($credentials)) {
+        $remember = $request->boolean('remember');
+
+        if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
 
-            // Arahkan user sesuai dengan Role akunnya
             if (Auth::user()->role === 'admin') {
-                return redirect()->intended('/admin/dashboard');
+                return redirect()->intended(route('admin.dashboard'));
             }
 
-            return redirect()->intended('/guru/dashboard');
+            return redirect()->intended(route('guru.dashboard'));
         }
 
         return back()->withErrors([
-            'email' => 'Email atau password yang kamu masukkan salah.',
+            'email' => 'Email atau kata sandi yang Anda masukkan tidak sesuai.',
         ])->onlyInput('email');
     }
 
-    // Memproses logout
+    /**
+     * Memproses logout.
+     */
     public function logout(Request $request)
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect()->route('login')->with('success', 'Anda telah keluar dari sistem SIPANTAS.');
     }
 }

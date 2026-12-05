@@ -11,9 +11,20 @@ class Classroom extends Model
 
     protected $fillable = [
         'nama_kelas',
+        'user_id',
     ];
 
-    // Relasi ke Model Student (1 Kelas punya banyak Siswa)
+    /**
+     * Relasi ke Model User (Wali Kelas).
+     */
+    public function waliKelas()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /**
+     * Relasi ke Model Student (1 Kelas punya banyak Siswa).
+     */
     public function students()
     {
         return $this->hasMany(Student::class);

@@ -13,38 +13,52 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Akun Admin Sekolah
-        User::create([
-            'name' => 'Admin Sekolah',
-            'email' => 'admin@gmail.com',
-            'password' => Hash::make('password123'),
-            'role' => 'admin',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@gmail.com'],
+            [
+                'name' => 'Admin Sekolah',
+                'password' => Hash::make('password123'),
+                'role' => 'admin',
+            ]
+        );
 
         // 2. Akun Guru
-        User::create([
-            'name' => 'Budi Santoso, S.Pd.',
-            'email' => 'guru@gmail.com',
-            'password' => Hash::make('password123'),
-            'role' => 'guru',
-        ]);
+        $guru = User::updateOrCreate(
+            ['email' => 'guru@gmail.com'],
+            [
+                'name' => 'Budi Santoso, S.Pd.',
+                'password' => Hash::make('password123'),
+                'role' => 'guru',
+            ]
+        );
 
         // 3. Data Master Kelas
-        $kelas1 = Classroom::create(['nama_kelas' => 'Kelas 1A']);
-        Classroom::create(['nama_kelas' => 'Kelas 2A']);
+        $kelas1 = Classroom::updateOrCreate(
+            ['nama_kelas' => 'Kelas 1A'],
+            ['user_id' => $guru->id]
+        );
+        Classroom::firstOrCreate(['nama_kelas' => 'Kelas 2A']);
 
         // 4. Dummy Data Siswa SDN 2 Kadipiro
-        Student::create([
-            'classroom_id' => $kelas1->id,
-            'nis' => '2026001',
-            'nama_lengkap' => 'Ahmad Rizky',
-            'jenis_kelamin' => 'L',
-        ]);
+        Student::updateOrCreate(
+            ['nis' => '2026001'],
+            [
+                'classroom_id' => $kelas1->id,
+                'nama_lengkap' => 'Ahmad Rizky',
+                'jenis_kelamin' => 'L',
+            ]
+        );
 
-        Student::create([
-            'classroom_id' => $kelas1->id,
-            'nis' => '2026002',
-            'nama_lengkap' => 'Siti Nurhaliza',
-            'jenis_kelamin' => 'P',
-        ]);
+        Student::updateOrCreate(
+            ['nis' => '2026002'],
+            [
+                'classroom_id' => $kelas1->id,
+                'nama_lengkap' => 'Siti Nurhaliza',
+                'jenis_kelamin' => 'P',
+            ]
+        );
+
+        // 5. Data Master Mata Pelajaran
+        $this->call(SubjectSeeder::class);
     }
 }

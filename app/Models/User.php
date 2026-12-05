@@ -21,4 +21,20 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    /**
+     * Kelas yang diampu sebagai Wali Kelas.
+     */
+    public function classroom()
+    {
+        return $this->hasOne(Classroom::class, 'user_id');
+    }
+
+    /**
+     * Daftar kelas yang diampu (jika lebih dari satu).
+     */
+    public function classrooms()
+    {
+        return $this->hasMany(Classroom::class, 'user_id');
+    }
 }

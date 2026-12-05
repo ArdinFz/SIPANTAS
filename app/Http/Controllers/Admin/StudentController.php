@@ -3,87 +3,109 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Student;
 use App\Models\Classroom;
+use App\Models\Student;
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
-    // Menampilkan daftar siswa
+    /**
+     * Menampilkan daftar siswa dengan pencarian, filter kelas, dan paginasi.
+     */
     public function index(Request $request)
     {
-        $classrooms = Classroom::all();
-        
+        $classrooms = Classroom::orderBy('nama_kelas')->get();
+
         $query = Student::with('classroom')->latest();
 
-        // Filter berdasarkan kelas jika dipilih
-        if ($request->has('classroom_id') && $request->classroom_id != '') {
-            $query->where('classroom_id', $request->classroom_id);
+        if ($request->filled('search')) {
+            $search = trim($request->input('search'));
+            $query->where(function ($q) use ($search) {
+                $q->where('nis', 'like', "%{$search}%")
+                  ->orWhere('nama_lengkap', 'like', "%{$search}%");
+            });
         }
 
-        $students = $query->get();
+        if ($request->filled('classroom_id')) {
+            $query->where('classroom_id', $request->input('classroom_id'));
+        }
+
+        $students = $query->paginate(15)->withQueryString();
 
         return view('backend.students.index', compact('students', 'classrooms'));
     }
 
-    // Form Tambah Siswa
+    /**
+     * Form tambah siswa.
+     */
     public function create()
     {
-        $classrooms = Classroom::all();
+        $classrooms = Classroom::orderBy('nama_kelas')->get();
         return view('backend.students.create', compact('classrooms'));
     }
 
-    // Simpan Siswa Baru
+    /**
+     * Simpan siswa baru.
+     */
     public function store(Request $request)
     {
-        $request->validate([
-            'nis'           => 'required|string|unique:students,nis',
+        $validated = $request->validate([
+            'nis'           => 'required|string|max:30|unique:students,nis',
             'nama_lengkap'  => 'required|string|max:255',
             'jenis_kelamin' => 'required|in:L,P',
             'classroom_id'  => 'required|exists:classrooms,id',
+        ], [
+            'nis.required'           => 'NIS wajib diisi.',
+            'nis.unique'             => 'NIS sudah terdaftar pada siswa lain.',
+            'nama_lengkap.required'  => 'Nama lengkap siswa wajib diisi.',
+            'jenis_kelamin.required' => 'Jenis kelamin wajib dipilih.',
+            'classroom_id.required'  => 'Kelas wajib dipilih.',
         ]);
 
-        Student::create([
-            'nis'           => $request->nis,
-            'nama_lengkap'  => $request->nama_lengkap,
-            'jenis_kelamin' => $request->jenis_kelamin,
-            'classroom_id'  => $request->classroom_id,
-        ]);
+        Student::create($validated);
 
         return redirect()->route('students.index')->with('success', 'Data siswa berhasil ditambahkan!');
     }
 
-    // Form Edit Siswa
+    /**
+     * Form edit siswa.
+     */
     public function edit($id)
     {
         $student = Student::findOrFail($id);
-        $classrooms = Classroom::all();
+        $classrooms = Classroom::orderBy('nama_kelas')->get();
+
         return view('backend.students.edit', compact('student', 'classrooms'));
     }
 
-    // Update Data Siswa
+    /**
+     * Update data siswa.
+     */
     public function update(Request $request, $id)
     {
         $student = Student::findOrFail($id);
 
-        $request->validate([
-            'nis'           => 'required|string|unique:students,nis,' . $id,
+        $validated = $request->validate([
+            'nis'           => 'required|string|max:30|unique:students,nis,' . $id,
             'nama_lengkap'  => 'required|string|max:255',
             'jenis_kelamin' => 'required|in:L,P',
             'classroom_id'  => 'required|exists:classrooms,id',
+        ], [
+            'nis.required'           => 'NIS wajib diisi.',
+            'nis.unique'             => 'NIS sudah digunakan siswa lain.',
+            'nama_lengkap.required'  => 'Nama lengkap siswa wajib diisi.',
+            'jenis_kelamin.required' => 'Jenis kelamin wajib dipilih.',
+            'classroom_id.required'  => 'Kelas wajib dipilih.',
         ]);
 
-        $student->update([
-            'nis'           => $request->nis,
-            'nama_lengkap'  => $request->nama_lengkap,
-            'jenis_kelamin' => $request->jenis_kelamin,
-            'classroom_id'  => $request->classroom_id,
-        ]);
+        $student->update($validated);
 
         return redirect()->route('students.index')->with('success', 'Data siswa berhasil diperbarui!');
     }
 
-    // Hapus Siswa
+    /**
+     * Hapus siswa.
+     */
     public function destroy($id)
     {
         $student = Student::findOrFail($id);

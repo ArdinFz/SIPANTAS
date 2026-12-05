@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Admin - SIMPUL SDN 2 Kadipiro</title>
+    <title>@yield('title', 'Panel Administrator') — SIPANTAS SDN 2 Kadipiro</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -11,110 +11,205 @@
                 extend: {
                     colors: {
                         primary: '#014BAA',
-                        'primary-dark': '#00367A',
+                        'primary-dark': '#003275',
                         cream: '#F8F3F0',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style> body { font-family: 'Plus Jakarta Sans', sans-serif; } </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        [x-cloak] { display: none !important; }
+    </style>
 </head>
-<body class="bg-cream min-h-screen flex">
+<body class="bg-cream text-slate-800 min-h-screen antialiased" x-data="{ sidebarOpen: false }">
 
-    <!-- Sidebar Admin -->
-    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between p-5 min-h-screen shrink-0">
-        <div>
-            <!-- Logo Brand -->
-            <div class="flex items-center space-x-3 mb-6">
-                <div class="w-10 h-10 bg-primary text-white font-bold rounded-xl flex items-center justify-center text-lg shadow-md shadow-primary/20">
-                    S
+    <div class="flex min-h-screen">
+        <!-- Mobile Backdrop -->
+        <div x-show="sidebarOpen" x-cloak x-transition.opacity @click="sidebarOpen = false"
+             class="fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-xs lg:hidden"></div>
+
+        <!-- Sidebar Admin -->
+        <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+               class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200/80 flex flex-col justify-between p-5 transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 shrink-0">
+            <div class="overflow-y-auto">
+                <!-- Brand Header -->
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-dark text-white font-extrabold rounded-xl flex items-center justify-center text-lg shadow-md shadow-primary/20">
+                            S
+                        </div>
+                        <div>
+                            <h2 class="font-extrabold text-slate-900 text-base leading-tight tracking-tight">SIPANTAS</h2>
+                            <p class="text-[11px] font-medium text-slate-400">SDN 2 Kadipiro</p>
+                        </div>
+                    </div>
+                    <button type="button" @click="sidebarOpen = false" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 lg:hidden" aria-label="Tutup menu">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
                 </div>
-                <div>
-                    <h2 class="font-bold text-gray-900 text-base leading-tight">SIMPUL</h2>
-                    <p class="text-xs text-gray-400">SDN 2 Kadipiro System</p>
+
+                <!-- Mode Banner Admin -->
+                <div class="bg-indigo-50/80 border border-indigo-100 rounded-xl p-3 mb-6 flex items-center gap-3">
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[10px] uppercase font-bold tracking-wider text-indigo-500">Mode Akses</p>
+                        <p class="text-xs font-bold text-indigo-900 truncate">Administrator / TU</p>
+                    </div>
                 </div>
+
+                <!-- Navigation Menu -->
+                <nav class="space-y-1">
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Menu Utama</p>
+
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('admin.dashboard') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 hover:bg-slate-50 hover:text-primary' }}">
+                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                        </svg>
+                        <span>Dashboard Admin</span>
+                    </a>
+
+                    <a href="{{ route('users.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('users.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 hover:bg-slate-50 hover:text-primary' }}">
+                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                            <circle cx="12" cy="8" r="4" />
+                            <path stroke-linecap="round" d="M4 20a8 8 0 0116 0" />
+                        </svg>
+                        <span>Kelola Akun Guru</span>
+                    </a>
+
+                    <a href="{{ route('students.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('students.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 hover:bg-slate-50 hover:text-primary' }}">
+                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                            <circle cx="9" cy="8" r="3.5" />
+                            <path stroke-linecap="round" d="M2.5 20a6.5 6.5 0 0113 0" />
+                            <circle cx="17" cy="9" r="2.5" />
+                            <path stroke-linecap="round" d="M16.5 14.5a5 5 0 015 5" />
+                        </svg>
+                        <span>Master Data Siswa</span>
+                    </a>
+
+                    <a href="{{ route('classrooms.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('classrooms.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 hover:bg-slate-50 hover:text-primary' }}">
+                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5" />
+                        </svg>
+                        <span>Master Data Kelas</span>
+                    </a>
+
+                    <a href="{{ route('subjects.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('subjects.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 hover:bg-slate-50 hover:text-primary' }}">
+                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21V5.5z" />
+                            <path stroke-linecap="round" d="M8 7h8M8 11h6" />
+                        </svg>
+                        <span>Mata Pelajaran</span>
+                    </a>
+                </nav>
             </div>
 
-            <!-- Mode Banner Admin -->
-            <div class="bg-purple-50 border border-purple-100 rounded-xl p-3 mb-6 flex items-center space-x-2">
-                <span class="text-xs">🛡️</span>
-                <div class="text-xs">
-                    <p class="text-gray-400 text-[10px] uppercase font-semibold">Mode Sekarang:</p>
-                    <p class="font-bold text-purple-700">Administrator / TU</p>
+            <!-- User Profile Card Bottom -->
+            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center text-sm shrink-0">
+                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-slate-800 truncate">{{ Auth::user()->name }}</p>
+                        <p class="text-[10px] font-medium text-slate-400">Admin Utama TU</p>
+                    </div>
                 </div>
+                <form action="{{ route('logout') }}" method="POST" class="shrink-0">
+                    @csrf
+                    <button type="submit" title="Keluar dari Sistem"
+                            class="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition" aria-label="Logout">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l5-5-5-5M15 12H3" />
+                        </svg>
+                    </button>
+                </form>
             </div>
+        </aside>
 
-            <!-- Menu Navigation Admin Dinamis -->
-            <div class="space-y-1">
-                <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider px-3 mb-2">Menu Utama Admin</p>
-                
-                <!-- Dashboard Admin -->
-                <a href="{{ route('admin.dashboard') }}" 
-                   class="flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition {{ request()->routeIs('admin.dashboard') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-gray-600 hover:bg-gray-50 hover:text-primary' }}">
-                    <span>📊</span>
-                    <span>Dashboard Admin</span>
-                </a>
+        <!-- Main Column -->
+        <div class="flex-1 min-w-0 flex flex-col">
+            <!-- Mobile Top Navbar -->
+            <header class="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md lg:hidden">
+                <div class="flex items-center gap-3">
+                    <button type="button" @click="sidebarOpen = true"
+                            class="rounded-xl border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50" aria-label="Buka menu">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <div>
+                        <span class="block text-sm font-extrabold text-slate-900">SIPANTAS</span>
+                        <span class="block text-[10px] font-semibold text-primary">Panel Administrator</span>
+                    </div>
+                </div>
+                <span class="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 border border-indigo-100">
+                    TU / Admin
+                </span>
+            </header>
 
-                <!-- Kelola Akun Guru -->
-                <a href="{{ route('users.index') }}" 
-                   class="flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition {{ request()->routeIs('users.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-gray-600 hover:bg-gray-50 hover:text-primary' }}">
-                    <span>👤</span>
-                    <span>Kelola Akun Guru</span>
-                </a>
+            <!-- Main Content Area -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                            @yield('page-title', 'Dashboard Administrator')
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            @yield('page-subtitle', 'Sistem Informasi Pengelolaan Akademik dan Tata Usaha Sekolah — SDN 2 Kadipiro.')
+                        </p>
+                    </div>
+                    <div class="self-start sm:self-auto bg-white border border-slate-200/80 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 shadow-sm flex items-center gap-2 shrink-0">
+                        <svg class="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                            <rect x="3" y="5" width="18" height="16" rx="2" />
+                            <path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18" />
+                        </svg>
+                        <span>{{ \Carbon\Carbon::now()->isoFormat('D MMMM Y') }}</span>
+                    </div>
+                </div>
 
-                <!-- Master Data Siswa -->
-                <a href="{{ route('students.index') }}" 
-                   class="flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition {{ request()->routeIs('students.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-gray-600 hover:bg-gray-50 hover:text-primary' }}">
-                    <span>👨‍🎓</span>
-                    <span>Master Data Siswa</span>
-                </a>
+                @include('components.flash-alerts')
 
-                <!-- Master Data Kelas -->
-                <a href="{{ route('classrooms.index') }}" 
-                   class="flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition {{ request()->routeIs('classrooms.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-gray-600 hover:bg-gray-50 hover:text-primary' }}">
-                    <span>🏫</span>
-                    <span>Master Data Kelas</span>
-                </a>
-            </div>
+                @yield('content')
+            </main>
         </div>
+    </div>
 
-        <!-- User Profile Card Bottom -->
-        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
-            <div class="flex items-center space-x-3 overflow-hidden">
-                <div class="w-9 h-9 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center text-sm shrink-0">
-                    {{ substr(Auth::user()->name, 0, 1) }}
-                </div>
-                <div class="truncate">
-                    <p class="text-xs font-bold text-gray-800 truncate">{{ Auth::user()->name }}</p>
-                    <p class="text-[10px] text-gray-400">Admin Utama TU</p>
-                </div>
-            </div>
-            <form action="{{ route('logout') }}" method="POST" class="shrink-0">
-                @csrf
-                <button type="submit" title="Logout" class="text-gray-400 hover:text-red-500 p-1 transition">
-                    🚪
-                </button>
-            </form>
-        </div>
-    </aside>
-
-    <!-- Main Content Area -->
-    <main class="flex-1 p-8 overflow-y-auto">
-        <div class="flex items-center justify-between mb-6">
-            <div>
-                <h1 class="text-2xl font-bold text-gray-900">Dashboard Panel Administrator</h1>
-                <p class="text-sm text-gray-400 mt-0.5">Kelola akun pengajar, data kelas, dan master data siswa SDN 2 Kadipiro.</p>
-            </div>
-            <div class="bg-white border border-gray-200 px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 shadow-sm flex items-center space-x-2">
-                <span>📅</span>
-                <span>{{ \Carbon\Carbon::now()->isoFormat('D MMMM Y') }}</span>
-            </div>
-        </div>
-
-        @yield('content')
-    </main>
-
+    <script>
+        document.addEventListener('submit', function (e) {
+            const form = e.target;
+            if (!form || !form.hasAttribute('data-loading')) return;
+            const btn = form.querySelector('button[type="submit"]');
+            if (!btn || btn.disabled) return;
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+            const label = btn.dataset.loadingText || 'Menyimpan...';
+            btn.innerHTML = '<svg class="inline-block h-4 w-4 animate-spin mr-1.5" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>' + label;
+        });
+    </script>
+    @stack('scripts')
 </body>
 </html>

@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@gmail.com'],
             [
-                'name' => 'Admin Sekolah',
+                'name' => 'Aku Admin',
                 'password' => Hash::make('password123'),
                 'role' => 'admin',
             ]
@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
         $guru = User::updateOrCreate(
             ['email' => 'guru@gmail.com'],
             [
-                'name' => 'Budi Santoso, S.Pd.',
+                'name' => 'Rifatun Nisa',
                 'password' => Hash::make('password123'),
                 'role' => 'guru',
             ]

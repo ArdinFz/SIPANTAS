@@ -33,4 +33,10 @@ class Student extends Model
     {
         return $this->hasMany(Score::class);
     }
+
+    // Relasi ke Model StudentReport (Catatan Wali Kelas)
+    public function reports()
+    {
+        return $this->hasMany(StudentReport::class);
+    }
 }

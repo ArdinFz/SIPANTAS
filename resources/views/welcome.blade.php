@@ -26,19 +26,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .dot-grid {
-            background-image: radial-gradient(rgba(1, 75, 170, 0.1) 1px, transparent 1px);
-            background-size: 24px 24px;
-        }
     </style>
 </head>
-<body class="bg-cream text-slate-800 antialiased min-h-screen flex flex-col dot-grid relative overflow-x-hidden">
-    <!-- Ambient glow shapes -->
-    <div class="pointer-events-none fixed -top-24 -right-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl"></div>
-    <div class="pointer-events-none fixed -bottom-24 -left-24 h-96 w-96 rounded-full bg-blue-400/10 blur-3xl"></div>
+<body class="bg-cream text-slate-800 antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Background Foto Sekolah (Gambar 1) + Overlay Kontras -->
+    <div class="pointer-events-none fixed inset-0 z-0">
+        <img src="{{ asset('images/bg-sdn2kadipiro.jpg') }}"
+             alt="Suasana SDN 2 Kadipiro"
+             class="h-full w-full object-cover object-center opacity-50">
+        <!-- Gradasi terang agar teks kiri & kartu kanan tetap terbaca jelas -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#F8F3F0]/95 via-[#F8F3F0]/85 to-[#F8F3F0]/65"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#F8F3F0]/90 via-transparent to-[#F8F3F0]/75"></div>
+    </div>
 
     <!-- Header Navbar -->
-    <header class="relative z-10 border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
+    <header class="relative z-10 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
             <div class="flex items-center gap-3">
                 <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-dark text-white shadow-md shadow-primary/20">
@@ -83,7 +86,7 @@
             <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                 <!-- Left Hero Text -->
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/90 backdrop-blur-sm px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm">
                         <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span>Portal Resmi Akademik &amp; Tata Usaha</span>
                     </div>
@@ -92,8 +95,8 @@
                         Sistem Informasi Pengelolaan Akademik dan Tata Usaha Sekolah
                     </h1>
 
-                    <p class="text-base leading-relaxed text-slate-600 max-w-2xl">
-                        <strong class="font-bold text-slate-800">SIPANTAS</strong> hadir untuk mendukung digitalisasi layanan administrasi, pencatatan presensi siswa harian, pengolahan nilai rapor, serta pelaporan resmi di <strong class="font-semibold text-primary">SD Negeri 2 Kadipiro</strong> secara cepat, akurat, dan terintegrasi.
+                    <p class="text-base leading-relaxed text-slate-700 max-w-2xl">
+                        <strong class="font-bold text-slate-900">SIPANTAS</strong> hadir untuk mendukung digitalisasi layanan administrasi, pencatatan presensi siswa harian, pengolahan nilai rapor, serta pelaporan resmi di <strong class="font-semibold text-primary">SD Negeri 2 Kadipiro</strong> secara cepat, akurat, dan terintegrasi.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -115,7 +118,7 @@
                             </a>
                         @endauth
 
-                        <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                        <div class="flex items-center gap-2 rounded-lg bg-white/75 backdrop-blur-sm px-3 py-1.5 text-xs font-medium text-slate-600 border border-slate-200/60">
                             <svg class="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                             </svg>
@@ -126,7 +129,7 @@
 
                 <!-- Right Feature Overview Cards -->
                 <div class="lg:col-span-5 space-y-4">
-                    <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:shadow-md">
+                    <div class="rounded-2xl border border-white/80 bg-white/90 backdrop-blur-md p-5 shadow-md shadow-slate-900/5 transition hover:bg-white">
                         <div class="flex items-start gap-4">
                             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-primary">
                                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
@@ -135,14 +138,14 @@
                             </div>
                             <div>
                                 <h2 class="text-sm font-bold text-slate-900">Presensi Harian &amp; Rekap Bulanan</h2>
-                                <p class="mt-1 text-xs leading-relaxed text-slate-500">
+                                <p class="mt-1 text-xs leading-relaxed text-slate-600">
                                     Pencatatan kehadiran real-time per kelas lengkap dengan deteksi dini ketidakhadiran dan ekspor PDF bulanan.
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:shadow-md">
+                    <div class="rounded-2xl border border-white/80 bg-white/90 backdrop-blur-md p-5 shadow-md shadow-slate-900/5 transition hover:bg-white">
                         <div class="flex items-start gap-4">
                             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
@@ -151,14 +154,14 @@
                             </div>
                             <div>
                                 <h2 class="text-sm font-bold text-slate-900">Kalkulasi Nilai &amp; Cetak Rapor PDF</h2>
-                                <p class="mt-1 text-xs leading-relaxed text-slate-500">
+                                <p class="mt-1 text-xs leading-relaxed text-slate-600">
                                     Perhitungan otomatis bobot Tugas, UTS, dan UAS dengan indikator KKM serta cetak dokumen berkop resmi sekolah.
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:shadow-md">
+                    <div class="rounded-2xl border border-white/80 bg-white/90 backdrop-blur-md p-5 shadow-md shadow-slate-900/5 transition hover:bg-white">
                         <div class="flex items-start gap-4">
                             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
                                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
@@ -167,7 +170,7 @@
                             </div>
                             <div>
                                 <h2 class="text-sm font-bold text-slate-900">Tata Usaha &amp; Master Data Terpusat</h2>
-                                <p class="mt-1 text-xs leading-relaxed text-slate-500">
+                                <p class="mt-1 text-xs leading-relaxed text-slate-600">
                                     Pengelolaan data siswa, rombongan belajar, wali kelas, akun guru, dan daftar mata pelajaran dalam satu panel.
                                 </p>
                             </div>
@@ -179,9 +182,9 @@
     </main>
 
     <!-- Footer -->
-    <footer class="relative z-10 border-t border-slate-200/80 bg-white/70 backdrop-blur-sm">
-        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-            <p class="font-medium text-slate-600">SIPANTAS — Sistem Informasi Pengelolaan Akademik dan Tata Usaha Sekolah</p>
+    <footer class="relative z-10 border-t border-slate-200/80 bg-white/85 backdrop-blur-md">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-slate-600 sm:flex-row sm:px-6 lg:px-8">
+            <p class="font-medium text-slate-700">SIPANTAS — Sistem Informasi Pengelolaan Akademik dan Tata Usaha Sekolah</p>
             <p>© 2026 SDN 2 Kadipiro • Digital Kreatif UBSI</p>
         </div>
     </footer>

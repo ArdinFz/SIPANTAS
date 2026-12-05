@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Guru\AttendanceController;
 use App\Http\Controllers\Guru\DashboardController as GuruDashboard;
+use App\Http\Controllers\Guru\RaporController;
 use App\Http\Controllers\Guru\ScoreController;
 use Illuminate\Support\Facades\Route;
 
@@ -63,4 +64,10 @@ Route::prefix('guru')->middleware(['auth', 'role:guru'])->group(function () {
     // Modul Pengolahan Nilai & Ekspor PDF
     Route::get('/scores/export-pdf', [ScoreController::class, 'exportPdf'])->name('guru.reports.pdf');
     Route::resource('scores', ScoreController::class)->only(['index', 'store']);
+
+    // Modul Rapor & Rekap Individu Siswa
+    Route::get('/rapor', [RaporController::class, 'index'])->name('rapor.index');
+    Route::get('/rapor/{student}', [RaporController::class, 'show'])->name('rapor.show');
+    Route::post('/rapor/{student}/notes', [RaporController::class, 'saveNotes'])->name('rapor.save-notes');
+    Route::get('/rapor/{student}/pdf', [RaporController::class, 'exportPdf'])->name('rapor.pdf');
 });

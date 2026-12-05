@@ -116,6 +116,14 @@
                         </svg>
                         <span>Pengolahan Nilai</span>
                     </a>
+
+                    <a href="{{ route('rapor.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('rapor.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 hover:bg-slate-50 hover:text-primary' }}">
+                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 3.75h9.75L20 8v12.25A1.75 1.75 0 0118.25 22H6a1.75 1.75 0 01-1.75-1.75V5.5A1.75 1.75 0 016 3.75zM15 3.75V8h4.25M8 12h8M8 16h6" />
+                        </svg>
+                        <span>Rapor &amp; Rekap Siswa</span>
+                    </a>
                 </nav>
             </div>
 

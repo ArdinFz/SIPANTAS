@@ -16,6 +16,7 @@ class Score extends Model
         'nilai_uts',
         'nilai_uas',
         'nilai_akhir',
+        'catatan',
     ];
 
     public function student()

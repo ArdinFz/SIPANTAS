@@ -38,6 +38,14 @@
 </head>
 <body class="dot-canvas min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden antialiased">
 
+    <!-- Background Foto Sekolah Full Screen (Area Luar Kartu) -->
+    <div class="pointer-events-none fixed inset-0 z-0">
+        <img src="{{ asset('images/bg-sdn2kadipiro.jpg') }}"
+             alt="SD Negeri 2 Kadipiro"
+             class="h-full w-full object-cover object-center opacity-50">
+        <div class="absolute inset-0 bg-[#F8F3F0]/80 backdrop-blur-[2px]"></div>
+    </div>
+
     <div class="pointer-events-none fixed -top-24 -left-24 h-80 w-80 rounded-full bg-[#014BAA]/15 blur-3xl"></div>
     <div class="pointer-events-none fixed -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#003275]/15 blur-3xl"></div>
 

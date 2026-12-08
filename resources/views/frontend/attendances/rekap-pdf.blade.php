@@ -31,6 +31,7 @@
 
     <!-- Kop Surat Resmi -->
     <div class="kop-surat">
+        <img src="{{ public_path('images/logo-sipantas.png') }}" style="height: 48px; width: auto;">
         <div class="instansi">Pemerintah Daerah • Dinas Pendidikan Dasar</div>
         <div class="sekolah">SD Negeri 2 Kadipiro</div>
         <div class="sistem">SIPANTAS — Sistem Informasi Pengelolaan Akademik dan Tata Usaha Sekolah</div>

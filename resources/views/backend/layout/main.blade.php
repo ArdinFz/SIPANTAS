@@ -44,15 +44,7 @@
             <div class="overflow-y-auto">
                 <!-- Brand Header -->
                 <div class="flex items-center justify-between mb-6">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-dark text-white font-extrabold rounded-xl flex items-center justify-center text-lg shadow-md shadow-primary/20">
-                            S
-                        </div>
-                        <div>
-                            <h2 class="font-extrabold text-slate-900 text-base leading-tight tracking-tight">SIPANTAS</h2>
-                            <p class="text-[11px] font-medium text-slate-400">SDN 2 Kadipiro</p>
-                        </div>
-                    </div>
+                    <img src="{{ asset('images/logo-sipantas.png') }}" alt="SIPANTAS" class="h-12 w-auto object-contain">
                     <button type="button" @click="sidebarOpen = false" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 lg:hidden" aria-label="Tutup menu">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -85,7 +77,21 @@
                             <rect x="3" y="14" width="7" height="7" rx="1.5" />
                             <rect x="14" y="14" width="7" height="7" rx="1.5" />
                         </svg>
-                        <span>Dashboard Admin</span>
+                         <span>Dashboard Utama</span>
+                    </a>
+
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mt-5 mb-2">Master Data</p>
+
+                    <a href="{{ route('classrooms.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('classrooms.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 hover:bg-slate-50 hover:text-primary' }}">
+                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5" /></svg>
+                        <span>Master Data Kelas</span>
+                    </a>
+
+                    <a href="{{ route('subjects.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('subjects.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 hover:bg-slate-50 hover:text-primary' }}">
+                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21V5.5z" /><path stroke-linecap="round" d="M8 7h8M8 11h6" /></svg>
+                        <span>Master Data Mata Pelajaran</span>
                     </a>
 
                     <a href="{{ route('users.index') }}"
@@ -108,22 +114,6 @@
                         <span>Master Data Siswa</span>
                     </a>
 
-                    <a href="{{ route('classrooms.index') }}"
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('classrooms.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 hover:bg-slate-50 hover:text-primary' }}">
-                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5" />
-                        </svg>
-                        <span>Master Data Kelas</span>
-                    </a>
-
-                    <a href="{{ route('subjects.index') }}"
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('subjects.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 hover:bg-slate-50 hover:text-primary' }}">
-                        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21V5.5z" />
-                            <path stroke-linecap="round" d="M8 7h8M8 11h6" />
-                        </svg>
-                        <span>Mata Pelajaran</span>
-                    </a>
                 </nav>
             </div>
 
@@ -161,10 +151,7 @@
                             <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
-                    <div>
-                        <span class="block text-sm font-extrabold text-slate-900">SIPANTAS</span>
-                        <span class="block text-[10px] font-semibold text-primary">Panel Administrator</span>
-                    </div>
+                    <img src="{{ asset('images/logo-sipantas.png') }}" alt="SIPANTAS" class="h-10 w-auto object-contain">
                 </div>
                 <span class="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 border border-indigo-100">
                     TU / Admin

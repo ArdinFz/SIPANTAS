@@ -24,7 +24,7 @@
 
         <form action="{{ route('attendances.index') }}" method="GET" class="flex flex-wrap items-center gap-3">
             <div>
-                <input type="date" name="tanggal" value="{{ $tanggal }}" onchange="this.form.submit()"
+                <input type="date" name="tanggal" value="{{ $tanggal }}" max="{{ \Carbon\Carbon::today()->toDateString() }}" onchange="this.form.submit()"
                        class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
             </div>
             <div>
@@ -70,7 +70,7 @@
 
         <form action="{{ route('attendances.store') }}" method="POST" data-loading>
             @csrf
-            <input type="hidden" name="tanggal" value="{{ $tanggal }}">
+            <input type="hidden" name="tanggal" value="{{ $tanggal }}" max="{{ \Carbon\Carbon::today()->toDateString() }}">
             <input type="hidden" name="classroom_id" value="{{ $classroomId }}">
 
             <div class="overflow-x-auto">

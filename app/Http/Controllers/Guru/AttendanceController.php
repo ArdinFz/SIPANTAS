@@ -20,6 +20,14 @@ class AttendanceController extends Controller
     {
         $classrooms = Classroom::orderBy('nama_kelas')->get();
         $tanggal = $request->input('tanggal', Carbon::today()->toDateString());
+        if ($request->filled('tanggal') && $tanggal > Carbon::today()->toDateString()) {
+            return redirect()
+                ->route('attendances.index', array_filter([
+                    'classroom_id' => $request->input('classroom_id'),
+                    'tanggal' => Carbon::today()->toDateString(),
+                ]))
+                ->with('warning', 'Tanggal presensi tidak dapat melebihi hari ini.');
+        }
         $defaultClassroomId = Auth::user()->classroom?->id;
         $classroomId = $request->has('classroom_id')
             ? $request->input('classroom_id')
@@ -62,12 +70,13 @@ class AttendanceController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'tanggal'       => 'required|date',
+            'tanggal'       => ['required', 'date', 'before_or_equal:today'],
             'classroom_id'  => 'nullable|exists:classrooms,id',
             'attendances'   => 'required|array|min:1',
             'attendances.*' => 'required|in:Hadir,Sakit,Izin,Alpa',
         ], [
             'tanggal.required'       => 'Tanggal presensi wajib diisi.',
+            'tanggal.before_or_equal' => 'Tanggal presensi maksimal hari ini dan tidak boleh untuk hari esok.',
             'attendances.required'   => 'Data presensi siswa tidak boleh kosong.',
             'attendances.*.in'       => 'Status kehadiran tidak valid.',
         ]);

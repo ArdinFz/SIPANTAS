@@ -115,15 +115,7 @@
         <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between bg-white">
             <div>
                 <div class="flex items-center justify-between mb-8">
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white shadow-md shadow-primary/25 font-extrabold text-lg">
-                            S
-                        </div>
-                        <div>
-                            <h1 class="text-xl font-extrabold tracking-tight text-slate-900">SIPANTAS</h1>
-                            <p class="text-xs font-medium text-slate-500">SD Negeri 2 Kadipiro</p>
-                        </div>
-                    </div>
+                    <img src="{{ asset('images/logo-sipantas.png') }}" alt="SIPANTAS" class="h-12 sm:h-14 w-auto object-contain">
                     <span class="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-bold text-primary">
                         v2.0 Academic
                     </span>

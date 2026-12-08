@@ -43,17 +43,7 @@
     <!-- Header Navbar -->
     <header class="relative z-10 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-            <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-dark text-white shadow-md shadow-primary/20">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
-                    </svg>
-                </div>
-                <div>
-                    <span class="block text-base font-extrabold tracking-tight text-slate-900">SIPANTAS</span>
-                    <span class="block text-[11px] font-semibold text-primary">SD Negeri 2 Kadipiro</span>
-                </div>
-            </div>
+            <img src="{{ asset('images/logo-sipantas.png') }}" alt="SIPANTAS" class="h-12 sm:h-14 w-auto object-contain">
 
             <div class="flex items-center gap-3">
                 @auth

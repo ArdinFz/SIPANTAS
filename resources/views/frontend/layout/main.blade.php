@@ -44,15 +44,7 @@
             <div class="overflow-y-auto">
                 <!-- Logo Brand -->
                 <div class="flex items-center justify-between mb-6">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-dark text-white font-extrabold rounded-xl flex items-center justify-center text-lg shadow-md shadow-primary/20">
-                            S
-                        </div>
-                        <div>
-                            <h2 class="font-extrabold text-slate-900 text-base leading-tight tracking-tight">SIPANTAS</h2>
-                            <p class="text-[11px] font-medium text-slate-400">SDN 2 Kadipiro</p>
-                        </div>
-                    </div>
+                    <img src="{{ asset('images/logo-sipantas.png') }}" alt="SIPANTAS" class="h-12 w-auto object-contain">
                     <button type="button" @click="sidebarOpen = false" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 lg:hidden" aria-label="Tutup menu">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -163,10 +155,7 @@
                             <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
-                    <div>
-                        <span class="block text-sm font-extrabold text-slate-900">SIPANTAS</span>
-                        <span class="block text-[10px] font-semibold text-primary">Panel Guru</span>
-                    </div>
+                    <img src="{{ asset('images/logo-sipantas.png') }}" alt="SIPANTAS" class="h-10 w-auto object-contain">
                 </div>
                 <span class="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-primary border border-blue-100">
                     {{ Auth::user()->classroom ? Auth::user()->classroom->nama_kelas : 'Guru' }}

@@ -73,7 +73,7 @@
                         SD Negeri 2 Kadipiro
                     </h2>
                     <p class="mt-3 text-sm text-blue-100/90 leading-relaxed">
-                        <strong class="text-white font-semibold">SIPANTAS</strong> (Sistem Informasi Pengelolaan Akademik dan Tata Usaha Sekolah) mendukung pengelolaan presensi siswa, pengolahan nilai rapor, dan administrasi sekolah secara terintegrasi.
+                        <strong class="text-white font-semibold">SIPANTAS</strong> (Sistem Informasi Penilaian dan Pemantauan Akademik Sekolah) mendukung pengelolaan presensi siswa, pengolahan nilai rapor, dan administrasi sekolah secara terintegrasi.
                     </p>
                 </div>
             </div>
@@ -114,8 +114,8 @@
         <!-- Right Login Form Panel -->
         <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between bg-white">
             <div>
-                <div class="flex items-center justify-between mb-8">
-                    <img src="{{ asset('images/logo-sipantas.png') }}" alt="SIPANTAS" class="h-12 sm:h-14 w-auto object-contain">
+                <div class="flex items-center justify-between mb-6">
+                    <img src="{{ asset('images/logo-sipantas.png') }}" alt="SIPANTAS" class="h-16 sm:h-20 w-auto object-contain">
                     <span class="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-bold text-primary">
                         v2.0 Academic
                     </span>
@@ -220,6 +220,13 @@
                         <span id="loginBtnText">Masuk ke Sistem</span>
                     </button>
                 </form>
+
+                <!-- Info Akun Demo Biasa -->
+                <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 space-y-1">
+                    <p class="font-bold text-slate-800">Akun Demo:</p>
+                    <p><span class="font-semibold">Admin:</span> admin@gmail.com | password123</p>
+                    <p><span class="font-semibold">Guru:</span> guru@gmail.com | password123</p>
+                </div>
             </div>
 
             <div class="mt-8 pt-6 border-t border-slate-100 text-center text-xs text-slate-400">
